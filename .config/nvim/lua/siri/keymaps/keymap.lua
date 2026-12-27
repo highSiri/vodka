@@ -1,12 +1,12 @@
---maping spacebar as a command keys
+--maping spacebar as a command keys------------------------------------------------------------------------------------------------------------------------------------------------------------
 vim.g.mapleader = " "
 
 --usign :Ex with leader + p + v
 vim.keymap.set("n","<leader>pv", vim.cmd.Ex)
 
 --moving page-up page-down with J,K
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "<M-d>", "<C-d>zz")
+vim.keymap.set("n", "<M-u>", "<C-u>zz")
 
 --yank to system clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
@@ -29,6 +29,9 @@ vim.keymap.set("n", "N", "Nzzzv")
 
 --center horizon way
 vim.keymap.set("n", "zs", "zszH")
+
+--using $ also center your screen horizon way
+vim.keymap.set("n", "$", "$zszH")
 
 --changing all the word in the file (using %s/test/test/g)
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])

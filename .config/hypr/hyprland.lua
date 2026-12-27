@@ -103,8 +103,8 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                     rounding_power = 1,
 
                     -- Change transparency of focused and unfocused windows
-                    active_opacity   = 1.0,
-                    inactive_opacity = 1.0,
+                    active_opacity   = 0.97,
+                    inactive_opacity = 0.9,
 
                     shadow = {
                         enabled      = false,
@@ -240,7 +240,7 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 local closeWindowBind = hl.bind(mainMod .. " + BACKSPACE", hl.dsp.window.close())  -- closeWindowBind:set_enabled(false)
                                 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
                                 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/siri-hyprland/.config/script/toggleLayer.sh; pkill hyprpaper; hyprpaper"))
-                                hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+                                --hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
                                 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("rofi -show window -show-icons"))
                                 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
                                 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))

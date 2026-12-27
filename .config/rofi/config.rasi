@@ -101,8 +101,8 @@ configuration {
 /*	kb-mode-complete: "Control+l";*/
 /*	kb-row-left: "Control+Page_Up";*/
 /*	kb-row-right: "Control+Page_Down";*/
-  kb-row-up: "Up,Control+k";
-  kb-row-down: "Down,Control+j";
+  kb-row-up: "Up,Alt+k";
+  kb-row-down: "Down,Alt+j";
 /*	kb-row-tab: "";*/
 /*	kb-element-next: "Tab";*/
 /*	kb-element-prev: "ISO_Left_Tab";*/

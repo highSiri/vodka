@@ -70,8 +70,7 @@ precmd() {
 setopt PROMPT_SUBST
 PROMPT='%B%F{81}${${PWD#$HOME/}/#$HOME/}%f%F{214}${vcs_info_msg_0_}%f%(?.%F{118}.%F{196})$%f%b '
 
-bindkey -M viins -s '^f' 'tmux-sessionizer\n'
-bindkey -M vicmd -s '^f' 'tmux-sessionizer\n'
+bindkey -s '^[f' 'tmux-sessionizer\n'
 
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh

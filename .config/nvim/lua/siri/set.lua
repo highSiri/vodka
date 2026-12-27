@@ -32,3 +32,15 @@ vim.opt.updatetime = 50
 
 --vim.opt.colorcolumn = "80"
 
+vim.g.netrw_bufsettings = "noma nomod nu rnu nowrap ro nobl"
+
+-- Open Netrw preview in a vertical split instead of horizontal
+vim.g.netrw_preview = 1
+
+-- Map Shift+P to close the preview window only when inside Netrw
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "netrw",
+    callback = function()
+        vim.keymap.set("n", "P", "<C-w>z", { buffer = true, silent = true, desc = "Close Netrw preview" })
+    end,
+})
