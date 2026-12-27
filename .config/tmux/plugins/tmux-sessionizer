@@ -2,7 +2,7 @@
 
 SEARCH_PATHS=(
     "$HOME/projects"
-    "$HOME/siri-hyprland/.config"
+    "$HOME/vodka/.config"
 )
 
 if [[ $# -eq 1 ]]; then
@@ -20,7 +20,7 @@ else
             for path in "${SEARCH_PATHS[@]}"; do
                 [[ -d "$path" ]] && find "$path" -mindepth 1 -maxdepth 1 -path '*/.git' -prune -o -type d -print 2>/dev/null
             done
-        } | fzf --bind 'alt-j:down,alt-k:up'
+        } | sed "s|^$HOME/||"| fzf --bind 'alt-j:down,alt-k:up'
     )
 fi
 

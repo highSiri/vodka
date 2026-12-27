@@ -130,7 +130,7 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
                                 -- toggleLayer waybar
-                                hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/siri-hyprland/.config/script/toggleLayer.sh; pkill hyprpaper; hyprpaper"))
+                                hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/vodka/.config/script/toggleLayer.sh; pkill hyprpaper; hyprpaper"))
 
                                 -- Rofi
                                 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("rofi -show window -show-icons"))

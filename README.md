@@ -13,8 +13,8 @@ You need this exact setup for this to be working:
 Clone the repository into $HOME:
 
 ```bash
-git clone [https://github.com/gice002/siri-hyprland.git](https://github.com/gice002/siri-hyprland.git)
-cd ~/siri-hyprland/
+git clone https://github.com/gice002/vodka.git
+cd ~/vodka/
 chmod +x setup.sh
 ```
 To install run:

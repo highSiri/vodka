@@ -45,7 +45,7 @@ export FLYCTL_INSTALL="/home/notsiri/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
 # alias
-for file in $HOME/siri-hyprland/.config/alias/*.zsh(N); do
+for file in $HOME/vodka/.config/alias/*.zsh(N); do
   source "$file"
 done
 
@@ -71,10 +71,10 @@ setopt PROMPT_SUBST
 PROMPT='%(?:%F{green}➜ :%F{red}➜ )%F{cyan}%c%f${vcs_info_msg_0_} %F{yellow}$%f '
 
 bindkey -s '^[f' 'tmux-sessionizer\n'
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --bind 'ctrl-j:down,ctrl-k:up'"
+export FZF_CTRL_T_COMMAND='fd --type f --follow .'
 
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
 
-export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --bind 'ctrl-j:down,ctrl-k:up'"
-export FZF_CTRL_T_COMMAND='fd --type f --follow .'
 

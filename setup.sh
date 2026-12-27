@@ -13,14 +13,14 @@ mv ~/.config/rofi/ "$backup" 2>/dev/null
 mv ~/.config/tmux/ "$backup" 2>/dev/null
 mv ~/.config/waybar/ "$backup" 2>/dev/null
 
-echo "Installing siri-hyprland-hyprland"
+echo "Installing vodka-hyprland"
 
 echo "Creating symlinks to .config/"
-ln -sfnv ~/siri-hyprland/.config/hypr/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/kitty/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/nvim/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/rofi/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/tmux/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/waybar/ ~/.config/
+ln -sfnv ~/vodka/.config/hypr/ ~/.config/
+ln -sfnv ~/vodka/.config/kitty/ ~/.config/
+ln -sfnv ~/vodka/.config/nvim/ ~/.config/
+ln -sfnv ~/vodka/.config/rofi/ ~/.config/
+ln -sfnv ~/vodka/.config/tmux/ ~/.config/
+ln -sfnv ~/vodka/.config/waybar/ ~/.config/
 
 
