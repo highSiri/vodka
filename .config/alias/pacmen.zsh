@@ -1,4 +1,3 @@
-# Pacman
 alias pacSearch='pacman -Ss'
 alias pacFind='pacman -Qs'
 alias pacInstall='sudo pacman -S'
