@@ -30,7 +30,7 @@ vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
 
---vim.opt.colorcolumn = "80"
+vim.opt.colorcolumn = "90"
 
 vim.g.netrw_bufsettings = "noma nomod nu rnu nowrap ro nobl"
 

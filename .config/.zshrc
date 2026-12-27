@@ -68,7 +68,7 @@ precmd() {
 }
 
 setopt PROMPT_SUBST
-PROMPT='%B%F{81}${${PWD#$HOME/}/#$HOME/}%f%F{214}${vcs_info_msg_0_}%f%(?.%F{118}.%F{196})$%f%b '
+PROMPT='%(?:%F{green}➜ :%F{red}➜ )%F{cyan}%c%f${vcs_info_msg_0_} %F{yellow}$%f '
 
 bindkey -s '^[f' 'tmux-sessionizer\n'
 

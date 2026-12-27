@@ -1,4 +1,4 @@
-require("siri")
 require("config.lazy")
+require("siri")
 
 

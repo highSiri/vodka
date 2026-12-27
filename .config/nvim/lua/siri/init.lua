@@ -2,7 +2,8 @@
 require("siri.set")
 
 -- Colorscheme
-vim.cmd.colorscheme("oldworld")
+
+vim.cmd.colorscheme("gruvbox")
 
 -- Keymaps
 require("siri.keymaps.keymap")

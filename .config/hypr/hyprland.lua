@@ -1,8 +1,3 @@
------------------hyp
----- MONITORS ----
-------------------
-
--- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "eDP-1",
     mode     = "1920x1080@165",
@@ -10,27 +5,13 @@ hl.monitor({
     scale    = "1.0",
 })
 
-
----------------------
----- MY PROGRAMS ----
----------------------
-
--- Set programs that you use
+-- Programs
 local terminal    = "kitty"
 local fileManager = "hyprfm"
 local menu = "tofi-drun --drun-launch=true"
 local browser = "brave"
 
-
--------------------
----- AUTOSTART ----
--------------------
-
--- See https://wiki.hypr.land/Configuring/Basics/Autostart/
-
--- Autostart necessary processes (like notifications daemons, status bars, etc.)
--- Or execute your favorite apps at launch like this:
---
+-- Autostart
 hl.on("hyprland.start", function () 
     hl.exec_cmd("waybar & hyprpaper")
     hl.exec_cmd("brave", { workspace = "1 silent"})
@@ -39,80 +20,40 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
 
-
--------------------------------
----- ENVIRONMENT VARIABLES ----
--------------------------------
-
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
-
+-- Cursors
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME","ArcMidnight-cursors")
 
-
-
-
------------------------
------ PERMISSIONS -----
------------------------
-
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Permissions/
--- Please note permission changes here require a Hyprland restart and are not applied on-the-fly
--- for security reasons
-
--- hl.config({
-    --   ecosystem = {
-        --     enforce_permissions = true,
-        --   },
-        -- })
-
-        -- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
-        -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
-        -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
-
-
-        -----------------------
-        ---- LOOK AND FEEL ----
-        -----------------------
-        -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
         hl.config({
             general = {
                 gaps_in  = 0,
                 gaps_out = 0,
 
                 border_size = 0,
-
-                --        col = {
-                    --            --active_border   = { colors = {"rgba(245, 194, 231, 1.0)"}, angle = 270 },
-                    --            active_border   = { colors = {"rgba(8a0303ff)", "rgba(000000ff)"}, angle = 270 },
-                    --            inactive_border = "rgba(1a1a1aff)",
-                    --        },
-                    --
-                    -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
                     resize_on_border = false,
-
-                    -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
                     allow_tearing = true,
-
                     layout = "dwindle",
                 },
 
                 decoration = {
+
+                    -- Rounding
                     rounding       = false,
                     rounding_power = 1,
 
-                    -- Change transparency of focused and unfocused windows
-                    active_opacity   = 0.97,
-                    inactive_opacity = 0.9,
+                    -- Transparency
+                    active_opacity   = 1.00,
+                    inactive_opacity = 0.95,
 
+                    -- Shadow
                     shadow = {
                         enabled      = false,
                         range        = 30,
                         render_power = 3,
                         color        = 0xee1a1a1a,
                     },
-
+                    -- Blur
                     blur = {
                         enabled   = false,
                         size      = 2,
@@ -122,31 +63,12 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                     },
                 },
 
+                -- Animations
                 animations = {
                     enabled = false,
                 },
             })
 
-
-            -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
-            -- "Smart gaps" / "No gaps when only"
-            -- uncomment all if you wish to use that.
-            -- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-            -- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
-            -- hl.window_rule({
-                --     name  = "no-gaps-wtv1",
-                --     match = { float = false, workspace = "w[tv1]" },
-                --     border_size = 0,
-                --     rounding    = 0,
-                -- })
-                -- hl.window_rule({
-                    --     name  = "no-gaps-f1",
-                    --     match = { float = false, workspace = "f[1]" },
-                    --     border_size = 0,
-                    --     rounding    = 0,
-                    -- })
-
-                    -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
                     hl.config({
                         dwindle = {
                             preserve_split = true, -- You probably want this
@@ -155,31 +77,16 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                         },
                     })
 
-                    -- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
                     hl.config({
                         master = {
                             new_status = "master",
                         },
                     })
 
-                    -- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
                     hl.config({
                         scrolling = {
-                            --        fullscreen_on_one_column = true,
-                            --	focus_fit_method = 1,
-                            --	direction = "right",
-                            --	explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
-                            --	column_width = 1.0,
-                            --	wrap_focus = false,
-                            --	follow_focus = 1,
-                            --        wrap_swapcol = false,
-
                         },
                     })
-
-                    ----------------
-                    ----  MISC  ----
-                    ----------------
 
                     hl.config({
                         misc = {
@@ -188,11 +95,6 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                             disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
                             },
                         })
-
-
-                        ---------------
-                        ---- INPUT ----
-                        ---------------
 
                         hl.config({
                             input = {
@@ -215,120 +117,84 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                             },
                         })
 
-                        --hl.gesture({
-                            --    fingers = 3,
-                            --    direction = "horizontal",
-                            --    action = "workspace"
-                            --})
-
-                            -- Example per-device config
-                            -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
-                            --hl.device({
-                                --    name        = "epic-mouse-v1",
-                                --    sensitivity = -0.5,
-                                --})
-
-
-                                ---------------------
-                                ---- KEYBINDINGS ----
-                                ---------------------
-
+                        -- Bindings
                                 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
-                                -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-                                hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
+                                -- close window
                                 local closeWindowBind = hl.bind(mainMod .. " + BACKSPACE", hl.dsp.window.close())  -- closeWindowBind:set_enabled(false)
+
+                                -- open terminal
+                                hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
+
+                                -- exit hyprland
                                 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+
+                                -- toggleLayer waybar
                                 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/siri-hyprland/.config/script/toggleLayer.sh; pkill hyprpaper; hyprpaper"))
-                                --hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+
+                                -- Rofi
                                 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("rofi -show window -show-icons"))
                                 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
+
+                                -- Open Brave
                                 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+
+                                -- toggle window float
                                 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-                                hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-                                --hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+
+                                -- toggle layout
                                 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 
-                                --Screenshot
-                                --hl.bind("PRINT", hl.dsp.exec_cmd('grim -g "$(slurp)" - | satty --filename - --fullscreen --early-exit --output-filename - | wl-copy'))
+                                -- screen capture (only send to clipbaord)
                                 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
                                 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd('grim - | wl-copy'))
 
-                                -- Move focus with mainMod + arrow keys
+                                -- focus move with vim motion
                                 hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
                                 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
                                 hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
                                 hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
 
-                                -- Switch workspaces with mainMod + [0-9]
-                                -- Move active window to a workspace with mainMod + SHIFT + [0-9]
+                                -- workspaces switch
                                 for i = 1, 10 do
                                     local key = i % 10 -- 10 maps to key 0
                                     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
                                     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
                                 end
 
-                                -- Example special workspace (scratchpad)
+                                -- special workspaces (obsidian is probably there)
                                 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
                                 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
-                                -- Scroll through existing workspaces with mainMod + scroll
-                                --hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-                                --hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
-
-                                -- Move/resize windows with mainMod + LMB/RMB and dragging
-                                hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = false })
-
+                                -- window resize ( ctrl + vim motion )
                                 hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { ["repeat"] = true })
                                 hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { ["repeat"] = true })
                                 hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { ["repeat"] = true })
                                 hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { ["repeat"] = true })
 
-
+                                -- move window  ( shift + vim motion )
                                 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "l" }))
                                 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "r" }))
                                 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }))
                                 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
 
-                                -- Laptop multimedia keys for volume and LCD brightness
+                                -- volume control ( fn + <F2> or <F3> ) 
                                 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
                                 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
                                 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
                                 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+
+                                -- backlight control
                                 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 3%+"),                  { locked = true, repeating = true })
                                 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 3%-"),                  { locked = true, repeating = true })
 
 
-                                -- Open clipboard history in Rofi (Super + V)
-                                --hl.bind("CTRL + SHIFT + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
-
-                                -- Optional: Delete a specific entry from history (Super + Shift + V)
-                                --hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist wipe"))
-
-                                -- Requires playerctl
-                                --hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-                                --hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-                                --hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-                                --hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-
-
-                                --------------------------------
-                                ---- WINDOWS AND WORKSPACES ----
-                                --------------------------------
-
-                                -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
-                                -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
-
-                                -- Example window rules that are useful
-
                                 local suppressMaximizeRule = hl.window_rule({
-                                    -- Ignore maximize requests from all apps. You'll probably like this.
                                     name  = "suppress-maximize-events",
                                     match = { class = ".*" },
 
                                     suppress_event = "maximize",
                                 })
-                                -- suppressMaximizeRule:set_enabled(false)
 
                                 hl.window_rule({
                                     -- Fix some dragging issues with XWayland
@@ -345,6 +211,7 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                     no_focus = true,
                                 })
 
+                                -- workspace rules
                                 hl.workspace_rule({
                                     workspace = "special:magic",
                                     gaps_out = 80,
