@@ -42,7 +42,7 @@
     },
 
     "cpu": { "format": " {usage}%", "interval": 5 },
-    "memory": {"unit": "GB", "format": " {used:0.1f}GB", "interval": 5 },
+    "memory": {"unit": "GB", "format": "      {used:0.1f}GB", "interval": 5 },
     "network#name": {
         "format-wifi": "  {essid}",
         "format-ethernet": "Ethernet",
@@ -71,7 +71,7 @@
     "battery": {
         "states": { "good": 70, "warning": 30, "critical": 15 },
         "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
         "format-icons": { "critical": "󰁺", "warning": "󰁼", "good": "󰂀", "default": "󰁹" }
     },
 

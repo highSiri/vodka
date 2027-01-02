@@ -1,6 +1,10 @@
 vim.opt.guicursor = ""
 vim.opt.mouse = ""
 
+vim.g.netrw_preview = true
+vim.g.netrw_altv = 0
+vim.g.netrw_banner = 1
+
 vim.opt.cursorline = true
 vim.opt.nu = true
 vim.opt.relativenumber = true

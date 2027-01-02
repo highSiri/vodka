@@ -4,6 +4,10 @@ vim.g.mapleader = " "
 --usign :Ex with leader + p + v
 vim.keymap.set("n","<leader>pv", vim.cmd.Ex)
 
+--sort key binding
+--vim.keymap.set("n","<leader>/", vim.cmd.sort)
+--vim.keymap.set("n","<leader>?", ":sort!<CR>")
+
 --moving page-up page-down with J,K
 vim.keymap.set("n", "<M-d>", "<C-d>zz")
 vim.keymap.set("n", "<M-u>", "<C-u>zz")
@@ -36,6 +40,3 @@ vim.keymap.set("n", "$", "$zszH")
 --changing all the word in the file (using %s/test/test/g)
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
---:split and :vsplit with leader v (vertical) and leader x (horizon)
---vim.keymap.set("n", "<leader>v", vim.cmd.vsplit)
---vim.keymap.set("n", "<leader>x", vim.cmd.split)

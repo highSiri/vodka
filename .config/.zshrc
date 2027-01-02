@@ -76,5 +76,3 @@ export FZF_CTRL_T_COMMAND='fd --type f --follow .'
 
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
-
-

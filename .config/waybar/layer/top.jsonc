@@ -41,8 +41,8 @@
         }
     },
 
-    "cpu": { "format": " {usage}%", "interval": 5 },
-    "memory": {"unit": "GB", "format": " {used:0.1f}GB", "interval": 5 },
+    "cpu": { "format": "   {usage}%", "interval": 5 },
+    "memory": {"unit": "GB", "format": "  {used:0.1f}GB", "interval": 5 },
     "network#name": {
         "format-wifi": "  {essid}",
         "format-ethernet": "Ethernet",
@@ -99,7 +99,7 @@
     "disk": {
       "interval": 30,
       "paths": ["/home"],
-      "format": "{free} {percentage_used}%"
+      "format": "{free}  {percentage_used}%"
     }
 
 }
